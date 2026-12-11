@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GinGlish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a14;--panel:#0b1324;--panel2:#0f1a30;--line:#1a2945;--line2:#243859;--text:#e8eefa;--muted:#8d9ebd;--blue:#3b82f6;--blue2:#2563eb;--green:#1f7a5c;--soft:#9cc8ff;--r:16px;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 480px at 90% -8%,rgba(59,130,246,.11),transparent 60%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6}
+h1,h2,h3,.display,.brand,.sec-title{font-family:Manrope,Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#f4f7fc;margin:0}
+h1{font-size:clamp(28px,4.4vw,40px);font-weight:800;margin-bottom:6px}
+h2{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0}
+a{color:var(--soft);text-decoration:none}
+
+/* header: one clean row */
+header{position:sticky;top:0;z-index:30;background:rgba(6,10,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1140px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:20px}
+.brand{font-size:18px;font-weight:800;color:#fff;white-space:nowrap;margin-right:auto}
+nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;padding:8px 13px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:500;transition:background .2s,color .2s}
+nav a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+nav a.on{background:rgba(59,130,246,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(59,130,246,.35)}
+.sep{width:1px;height:18px;background:var(--line2);margin:0 6px;flex:none}
+.muted{color:var(--muted)}
+.ok{color:#7fd1a8}
+.err{color:#e58e83}
+
+/* layout */
+main{max-width:1140px;margin:auto;padding:32px 20px 100px;min-height:70vh}
+main:has(.sec-title){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+main:has(.sec-title)>.sec-title{grid-column:1/-1;margin:22px 0 2px;font-size:20px;display:flex;align-items:center;gap:12px}
+main:has(.sec-title)>.card{margin:0}
+main:has(.sec-title)>.card:first-of-type{margin-top:0}
+.sec-title span{font-size:12px;font-weight:700;color:#0a1020;background:var(--soft);border-radius:999px;padding:3px 10px;letter-spacing:.04em}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 20px 40px;border-top:1px solid var(--line);margin-top:20px}
+
+/* cards and grids */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card:hover{border-color:var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.card p{color:var(--muted);margin-top:6px;white-space:pre-line}
+.grid,.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.wide{grid-column:span 2}
+.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.post{padding:0;overflow:hidden}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.post .in{padding:20px 22px}
+.tag{display:inline-block;font-size:12px;color:var(--soft);background:rgba(59,130,246,.1);border-radius:999px;padding:3px 11px;margin-bottom:10px}
+.msg{border-left:2px solid var(--blue);background:rgba(59,130,246,.05);padding:10px 14px;margin:8px 0;border-radius:0 10px 10px 0}
+.msg b{color:var(--soft)}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.prose{max-width:720px;margin:44px 0 0;font-size:17px;line-height:1.85;color:#c4d0e2}
+.prose p{margin:0 0 18px}
+.prose p:first-child{font-size:19px;color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+
+/* hero banner */
+.banner,.hero{position:relative;min-height:500px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#06090f;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:44px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.05);transition:opacity 1.2s ease,transform 6s ease}
+.slide.on{opacity:1;transform:scale(1)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,20,.05),rgba(6,10,20,.92) 88%),linear-gradient(90deg,rgba(6,10,20,.75),transparent 70%)}
+.banner::after{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.3),transparent 65%);filter:blur(22px);animation:float 10s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes float{50%{transform:translate(-26px,26px)}}
+.bannerText{position:relative;z-index:1;max-width:640px}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);border:1px solid rgba(156,200,255,.3);border-radius:999px;padding:5px 14px;background:rgba(6,10,20,.4)}
+.display{font-size:clamp(48px,8.5vw,96px);font-weight:800;line-height:.95;letter-spacing:-.04em;margin:16px 0 14px;background:linear-gradient(180deg,#fff,#90b4cc 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:#b6c5d8;max-width:520px;margin:0 0 24px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.dots{position:relative;z-index:2;display:flex;gap:8px;margin-top:26px}
+.dot{width:9px;height:9px;border-radius:999px;padding:0;border:0;background:rgba(255,255,255,.28);cursor:pointer}
+.dot.on{background:var(--soft);width:26px}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);margin-top:26px;padding:13px 0;color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.marquee div{display:inline-block;animation:marq 32s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* buttons and forms */
+button,.btn{font:inherit;font-weight:600;font-size:15px;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.25);transition:filter .15s,transform .15s;display:inline-block;text-align:center}
+button:hover,.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+button.ghost,.btn.ghost,.ghost2{background:transparent;border:1px solid var(--line2);color:var(--text);box-shadow:none}
+input,textarea,select{width:100%;font:inherit;color:var(--text);background:#081020;border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:6px 0 14px}
+input[type=radio]{width:auto;margin:0}
+input[type=file]{padding:9px;color:var(--muted)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+textarea{min-height:100px;resize:vertical}
+label{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.cform{display:grid;gap:4px;margin-top:12px}
+.cform input,.cform textarea{margin:0}
+.q{margin:14px 0}
+.q label{display:block;padding:6px 0;cursor:pointer;color:var(--text)}
+.timer{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;color:var(--soft)}
+
+/* reward cards */
+.pcard{position:relative;border-radius:18px;padding:10px;background:linear-gradient(160deg,#101d30,#08101c);border:1.5px solid var(--line);overflow:hidden;transition:transform .25s}
+.pcard:hover{transform:translateY(-4px)}
+.pcard img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;background:#0a1322}
+.pname{font-family:Manrope,sans-serif;font-weight:700;margin:12px 2px 6px;font-size:15px;color:#f4f7fc}
+.prar{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid currentColor}
+.pnum{position:absolute;top:16px;right:16px;z-index:2;background:rgba(6,10,20,.8);border:1px solid var(--line);border-radius:999px;font-size:12px;padding:2px 9px;color:var(--soft)}
+.rhead{margin:30px 0 4px;font-size:18px;font-weight:700}
+.rh-normal{color:#b9c3d0}.rh-rare{color:#7fb8ec}.rh-legendary{color:#f0c86a}.rh-mythic{color:#e9b8ff}
+.r-normal{border-color:#6f7c8c}.r-normal .prar{color:#b9c3d0}
+.r-rare{border-color:#3b82f6;box-shadow:0 0 22px rgba(59,130,246,.3)}.r-rare .prar{color:#7fb8ec}
+.r-legendary{border-color:#d4a64a;box-shadow:0 0 28px rgba(212,166,74,.38);background:linear-gradient(160deg,#2a2110,#08101c)}.r-legendary .prar{color:#f0c86a}
+.r-mythic{border:1.5px solid transparent;background:linear-gradient(160deg,#120d22,#08101c) padding-box,linear-gradient(120deg,#7dd3fc,#c084fc,#f472b6,#fbbf24,#7dd3fc) border-box;box-shadow:0 0 30px rgba(192,132,252,.45)}.r-mythic .prar{color:#e9b8ff}
+.r-mythic::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-100%);animation:shine 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes shine{to{transform:translateX(100%)}}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* phones: bottom navigation bar */
+@media(max-width:900px){
+  .bento,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wide{grid-column:1/-1}
+  main:has(.sec-title){grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  header{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);background:rgba(6,10,20,.96)}
+  .bar{padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:center}
+  .brand{display:none}
+  nav{width:100%;justify-content:space-around}
+  nav a{padding:7px 8px;font-size:12px;border-radius:12px}
+  nav .sep,nav .muted{display:none}
+  main{padding:18px 14px 112px}
+  .banner,.hero{min-height:440px;padding:24px}
+  .bento,.grid,.cgrid{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+}
+
+/* ===== Full-screen visual layout: tabs on the side, each page its own atmosphere ===== */
+body{padding-left:250px;background:#050a16}
+body[data-page=home]{background:radial-gradient(1200px 700px at 50% 45%,rgba(56,120,190,.55),transparent 65%),linear-gradient(180deg,#1d4f8a 0%,#0c2340 45%,#050c18 100%)}
+body[data-page=about]{background:radial-gradient(900px 600px at 80% 20%,rgba(31,122,92,.45),transparent 60%),linear-gradient(180deg,#0b2a22,#050d0b)}
+body[data-page=news]{background:radial-gradient(900px 600px at 15% 10%,rgba(139,92,246,.35),transparent 60%),linear-gradient(180deg,#14163a,#070a18)}
+body[data-page=parents]{background:radial-gradient(900px 600px at 85% 85%,rgba(20,184,166,.28),transparent 60%),linear-gradient(180deg,#0a2c33,#050f14)}
+body[data-page=contact]{background:radial-gradient(900px 600px at 50% 0%,rgba(59,130,246,.35),transparent 60%),linear-gradient(180deg,#101c36,#060a14)}
+body[data-page=lessons]{background:radial-gradient(900px 600px at 90% 10%,rgba(245,158,11,.22),transparent 60%),linear-gradient(180deg,#131c2e,#060a12)}
+body[data-page=cards]{background:radial-gradient(900px 600px at 20% 80%,rgba(192,132,252,.3),transparent 60%),linear-gradient(180deg,#171230,#07060f)}
+body[data-page=manage]{background:radial-gradient(800px 500px at 80% 0%,rgba(59,130,246,.18),transparent 60%),#070b14}
+header{position:fixed;top:0;bottom:0;left:0;width:250px;border-right:1px solid rgba(255,255,255,.08);border-bottom:0;background:rgba(5,9,18,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:30}
+.bar{flex-direction:column;align-items:stretch;gap:26px;height:100%;padding:30px 18px;max-width:none}
+.brand{margin:0 0 6px 10px;font-size:24px}
+nav{flex-direction:column;gap:6px;overflow:visible}
+nav a{padding:12px 16px;border-radius:14px;font-size:15px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.04)}
+nav a.on{background:rgba(59,130,246,.22);border-color:rgba(59,130,246,.45)}
+nav .sep{width:auto;height:1px;margin:8px 4px;background:rgba(255,255,255,.1)}
+main{max-width:1180px;margin:0 auto;padding:44px 44px 100px}
+body[data-page=home] main{max-width:none;padding:0 0 100px}
+body[data-page=home] .banner{min-height:100vh;border-radius:0;border:0;padding:0 9vw;justify-content:center;box-shadow:none;background:transparent}
+body[data-page=home] .shade{background:radial-gradient(ellipse at 50% 55%,transparent 30%,rgba(5,9,18,.55) 100%)}
+body[data-page=home] .display{font-size:clamp(56px,9vw,128px)}
+body[data-page=home] .marquee{margin:0;position:relative;z-index:2}
+body[data-page=home] .bento{padding:0 9vw;margin-top:40px}
+body[data-page=home] .prose{padding:0 9vw}
+.card{background:rgba(12,22,40,.42);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.card:hover{border-color:rgba(156,200,255,.35)}
+.prose{color:#d6e2f2}
+@media(max-width:700px){
+  body{padding-left:0}
+  header{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;border-right:0;border-top:1px solid rgba(255,255,255,.08);background:rgba(5,9,18,.92)}
+  .bar{flex-direction:row;align-items:center;gap:0;height:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));justify-content:center}
+  .brand{display:none}
+  nav{flex-direction:row;width:100%;justify-content:space-around;gap:0;overflow-x:auto}
+  nav a{padding:7px 8px;font-size:12px;border-radius:12px;background:transparent;border:0}
+  nav .sep{display:none}
+  main{padding:18px 14px 112px}
+  body[data-page=home] main{padding:0 0 112px}
+  body[data-page=home] .banner{min-height:88vh;padding:0 22px}
+  body[data-page=home] .bento,body[data-page=home] .prose{padding:0 16px}
+}
+
+@media(min-width:701px){
+  body{padding-left:0;padding-top:72px}
+  body:has(#pnav:not(:empty)){padding-left:250px}
+  header{top:0;left:0;right:0;bottom:auto;width:auto;height:72px;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(5,9,18,.6)}
+  .bar{flex-direction:row;align-items:center;gap:16px;height:72px;padding:0 24px;max-width:none}
+  .brand{margin:0 auto 0 0;font-size:20px}
+  nav{flex-direction:row;gap:4px;overflow-x:auto}
+  nav a{padding:8px 14px;font-size:14px;border-radius:999px;background:transparent;border:0}
+  nav a.on{background:rgba(59,130,246,.22)}
+  #pnav{position:fixed;left:0;top:72px;bottom:0;width:250px;display:flex;flex-direction:column;gap:6px;padding:24px 14px;overflow-y:auto;background:rgba(5,9,18,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid rgba(255,255,255,.08);z-index:25}
+  #pnav:empty{display:none}
+  #pnav a{padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.04);color:var(--muted)}
+  #pnav a.on{background:rgba(59,130,246,.22);border-color:rgba(59,130,246,.45);color:#fff}
+  main{padding:40px 36px 100px;max-width:1180px}
+  body[data-page=home] main{max-width:none;padding:0 0 100px}
+  body[data-page=home] .banner{min-height:calc(100vh - 72px)}
+  body:not([data-page=home]) main{margin:24px auto;padding:40px;background:rgba(10,18,34,.38);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+}
+@media(max-width:700px){
+  #pnav{position:static;display:flex;flex-direction:row;overflow-x:auto;padding:8px 12px;gap:6px;background:transparent;border:0}
+  #pnav:empty{display:none}
+  #pnav a{white-space:nowrap;padding:7px 12px;font-size:13px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+  #pnav a.on{background:rgba(59,130,246,.22)}
+}
+
+header .brand{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(120deg,#ffffff 0%,#9cc8ff 55%,#3b82f6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header .brand::before{content:"";width:28px;height:28px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#166b52);box-shadow:0 0 18px rgba(59,130,246,.55);flex:none}
+body[data-page=home] .banner{border-radius:30px;border:1px solid rgba(255,255,255,.12);margin:18px 18px 0;min-height:calc(100vh - 110px);background:#06090f;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.marquee{width:100%;display:block}
+.marquee div{white-space:nowrap}
+@media(max-width:700px){
+  header .brand{display:none}
+  body[data-page=home] .banner{margin:10px 10px 0;border-radius:24px;min-height:88vh}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#home">GinGlish</a>
+    <nav id="nav"><a href="#home">Нүүр</a><a href="#about">Миний тухай</a><a href="#lessons">Хичээлүүд</a><a href="#contact">Холбоо барих</a><a href="#login">Сурагчийн нэвтрэх</a></nav>
+  </div>
+</header>
+<aside id="pnav"></aside>
+<main id="main"><div class="hero"><h1>Ангид тавтай морилно уу</h1><p>Цэсээс үзнэ үү.</p></div></main>
+<footer>© GinGlish · Design v6</footer>
+
+<script>
+const CL = window.claude;
+let db = null, teacher = false, student = null, unsubChat = null, testRun = null, tick = null;
+
+const PUBLIC = {home:"Нүүр", about:"Миний тухай", news:"Мэдээ", parents:"Эцэг эхийн булан", contact:"Холбоо барих", login:"Сурагчийн нэвтрэх"};
+const PARENT = {parent:"Хүүхдийн явц"};
+let pUser = null;
+const STUDENT = {lessons:"Хичээлүүд", assignments:"Даалгавар", tests:"Шалгалт", chat:"Чат", cards:"Миний карт", profile:"Миний профайл"};
+const TEACHER = {grades:"Дүн", manage:"Удирдлага"};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val = id => ($(id)?.value || "").trim();
+const say = (id, text, cls="err") => { const el = $(id); if (el) { el.className = cls; el.textContent = text; } };
+
+async function sha(t){
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("");
+}
+async function all(path){
+  if (!db) return [];
+  const s = await db.collection(path).get();
+  return s.docs.map(d => ({id: d.id, ...d.data()}));
+}
+async function one(path, id){
+  if (!db) return null;
+  const s = await db.collection(path).doc(id).get();
+  return s.exists ? s.data() : null;
+}
+const can = page => PUBLIC[page] || (pUser && PARENT[page]) || (student || teacher) && (STUDENT[page] || TEACHER[page] && teacher);
+
+function renderNav(page){
+  const pub = Object.entries(PUBLIC).filter(([k]) => k !== "login"), cls = student||teacher ? Object.entries(STUDENT) : pUser ? Object.entries(PARENT) : [], tch = teacher ? Object.entries(TEACHER) : [];
+  const link = ([k,v]) => `<a href="#${k}" class="${k===page?'on':''}">${esc(v)}</a>`; const sep = '<span class="sep"></span>'; const who = student ? `<span class="muted">${esc(student.name)}</span> <button class="ghost" onclick="logout()">Гарах</button>` : teacher ? '<span class="muted">Багш</span>' : pUser ? `<span class="muted">${esc(pUser.name)}</span> <button class="ghost" onclick="logout()">Гарах</button>` : link(["login", "Сурагчийн нэвтрэх"]); $("nav").innerHTML = pub.map(link).join("") + sep + who;
+  $("pnav").innerHTML = [...cls, ...tch].map(link).join("");
+}
+
+async function route(){
+  if (unsubChat) { unsubChat(); unsubChat = null; }
+  clearInterval(window.slideTimer);
+  clearInterval(tick);
+  const p = (location.hash || "#home").slice(1);
+  const page = {...PUBLIC, ...STUDENT, ...TEACHER, ...PARENT}[p] ? p : "home";
+  renderNav(page);
+  document.body.dataset.page = page;
+  const main = $("main");
+  if (!can(page)) {
+    main.innerHTML = `<div class="card"><h2>Нэвтрэх шаардлагатай</h2><p class="muted">Энэ хуудас багшийн өгсөн бүртгэлтэй сурагчдад зориулагдсан.</p><a class="btn" href="#login">Нэвтрэх хуудас руу очих</a></div>`;
+    return;
+  }
+  const saved = (PUBLIC[page] || page === "lessons") && !(["login", "home"].includes(page)) ? await one("content", page) : null;
+  main.innerHTML = saved?.text ? `<h1>${esc(PUBLIC[page] || STUDENT[page])}</h1>` + saved.text.split(/\n\s*\n/).map(x => `<div class="card"><p>${esc(x.trim()).replace(/\n/g, "<br>")}</p></div>`).join("") : await views[page]();
+  if (after[page]) await after[page]();
+}
+
+/* ---------- ТҮГЭЭМЭЛ ХУУДСУУД ---------- */
+const views = {};
+const after = {};
+
+views.home = async () => `
+  <div class="hero">
+    <span class="tag">Англи хэлний багш</span>
+    <h1>Ангид тавтай морилно уу</h1>
+    <p>Сайн байна уу, би Gin, англи хэлний багш. Хэл сурах нь сонирхолтой, тайван байх ёстой гэж би боддог. Энэ ангид бид уншиж, ярьж, бичиж, сонсдог бөгөөд видео, тоглоом, шалгалтыг ашиглан дасгалыг хөгжилтэй болгодог.</p>
+    <p class="muted">Цэсээр хичээл, даалгавар, шалгалт харах, багшийн портфолиог үзэх боломжтой.</p>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><h2>Хичээлийн хуваарь</h2><p class="muted">Өдөр, цагаа энд нэмнэ үү.</p></div>
+    <div class="card"><h2>Зарлал</h2><p class="muted">Чухал мэдээ энд гарна.</p></div>
+    <div class="card"><h2>Тусламж хэрэгтэй юу?</h2><p class="muted">Холбоо барих хуудсаар дамжуулан зурвас илгээнэ үү.</p></div>
+  </div>`;
+
+views.home = async () => { const bn = (await one("content", "banner")) || {}; const c = await one("content", "home"); const extra = c?.text ? `<section class="prose">${c.text.split(/\n\s*\n/).map(x => `<p>${esc(x.trim()).replace(/\n/g, "<br>")}</p>`).join("")}</section>` : ""; return `
+  <section class="banner">
+    <div class="slides" id="slides"><div class="slide on" style="background:radial-gradient(circle at 80% 20%,rgba(61,139,214,.35),transparent 50%),radial-gradient(circle at 10% 90%,rgba(31,122,92,.35),transparent 55%),#06090c"></div></div>
+    <div class="shade"></div>
+    <div class="bannerText">
+      <span class="pill">${esc(bn.pill || "Англи хэлний багш")}</span>
+      <h1 class="display">${esc(bn.title || "GinGlish")}</h1>
+      <p class="lead">${esc(bn.lead || "Сайн байна уу, би Gin, англи хэлний багш. Хэл сурах нь сонирхолтой, тайван байх ёстой гэж би боддог.")}</p>
+      <div class="ctas"><a class="btn" href="#lessons">Хичээлүүд үзэх</a><a class="btn ghost2" href="#about">Миний тухай</a></div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+  <div class="marquee"><div>Идиом · Сонсох · Аргаар аргаар бичих · Уудалдад чадах · Шалгалт · Хичээл   Идиом · Сонсох · Аргаар аргаар бичих · Уудалдад чадах · Шалгалт · Хичээл  Идиом · Сонсох · Аргаар аргаар бичих · Уудалдад чадах · Шалгалт · Хичээл   Идиом · Сонсох · Аргаар аргаар бичих · Уудалдад чадах · Шалгалт · Хичээл  </div></div>
+  <div class="grid" style="margin-top:24px">
+    <div class="card"><h2>Хичээлийн хуваарь</h2><p class="muted">Өдөр, цагаа энд нэмнэ үү.</p></div>
+    <div class="card"><h2>Зарлал</h2><p class="muted">Чухал мэдээ энд гарна.</p></div>
+    <div class="card"><h2>Тусламж хэрэгтэй юу?</h2><p class="muted">Холбоо барих хуудаснаас зурвас илгээнэ үү.</p></div>
+  </div>${extra}`; };
+
+after.home = async () => {
+  const hc = await one("content", "homecards");
+  if (hc) document.querySelectorAll(".grid .card").forEach((c, i) => { const v = hc["c" + i]; if (v) c.innerHTML = `<h2>${esc(v.title)}</h2><p class="muted" style="white-space:pre-line">${esc(v.text)}</p>`; });
+  const tk = await one("content", "ticker");
+  const mq = document.querySelector(".marquee div");
+  if (mq && tk?.text) mq.textContent = (tk.text.trim().replace(/\s*\n\s*/g, " · ") + "   ·   ").repeat(4);
+  const bs = await all("banners");
+  const slides = $("slides"), dots = $("dots");
+  if (!slides || !bs.length) return;
+  slides.innerHTML = bs.map((b, i) => `<div class="slide${i === 0 ? ' on' : ''}" style="background-image:url('${esc(b.url)}')"></div>`).join("");
+  dots.innerHTML = bs.map((_, i) => `<button class="dot${i === 0 ? ' on' : ''}" onclick="goSlide(${i})" aria-label="Slide ${i + 1}"></button>`).join("");
+  if (bs.length > 1) window.slideTimer = setInterval(() => goSlide(current() + 1), 5500);
+};
+const current = () => [...document.querySelectorAll(".slide")].findIndex(s => s.classList.contains("on"));
+window.goSlide = i => {
+  const s = document.querySelectorAll(".slide"), d = document.querySelectorAll(".dot");
+  if (!s.length) return;
+  const n = (i + s.length) % s.length;
+  s.forEach((x, k) => x.classList.toggle("on", k === n));
+  d.forEach((x, k) => x.classList.toggle("on", k === n));
+};
+
+views.about = async () => `
+  <h1>Миний тухай</h1>
+  <p class="muted">Миний багшлах портфолио</p>
+  <div class="card"><h2>Намтар</h2><p>Би англи хэлний багш Gin. [Энд өөрийн 100–150 үгийн товч намтараа бичнэ үү.]</p></div>
+  <div class="card"><h2>CV</h2><p class="muted">Боловсрол, ажлын туршлага, ур чадвар энд орно.</p></div>
+  <div class="card"><h2>Багшлах үзэл баримтлал</h2><p class="muted">Сурагчид хэрхэн хамгийн сайн суралцдаг талаараа бичнэ үү.</p></div>`;
+
+views.lessons = async () => `
+  <h1>Хичээлүүд</h1>
+  <p class="muted">Хичээлийн материал, видео, слайд.</p>
+  <div class="card"><span class="tag">Видео</span><h2>Идиом хэллэгүүд өдөр тутмын англи хэлэнд</h2><p class="muted">Хичээлийн видео, слайд, дасгал. YouTube болон Google Slides холбоосоо энд нэмнэ үү.</p></div>
+  <div class="card"><span class="tag">Подкаст</span><h2>Сонсох дасгал</h2><p class="muted">Сонсох дасгалд зориулсан богино подкаст. YouTube холбоосоо энд нэмнэ үү.</p></div>
+  <div class="card"><span class="tag">Интерактив</span><h2>Практик тест</h2><p class="muted">Quizizz, Kahoot, Wordwall эсвэл Google Forms дээрх тестийн холбоосуудаа энд нэмнэ үү.</p></div>`;
+
+views.contact = async () => `
+  <h1>Холбоо барих</h1>
+  <div class="card">
+    <p><b>Имэйл:</b> <span class="muted">сургуулийн имэйл хаягаа энд бичнэ үү</span></p>
+    <p><b>Ажлын цаг:</b> <span class="muted">Өдөр, цагаа энд нэмнэ үү</span></p>
+    <p><b>Нийгмийн сүлжээ:</b> <span class="muted">Холбоосоо энд нэмнэ үү</span></p>
+  </div>`;
+
+after.about = async () => {
+  const ph = await all("photos");
+  if (!ph.length) return;
+  $("main").insertAdjacentHTML("beforeend", `<h2 style="margin-top:28px">Зурагууд</h2><div class="grid">${ph.map(p => `<div class="card" style="padding:12px"><img src="${esc(p.url)}" alt="${esc(p.caption)}" style="width:100%;border-radius:10px;display:block">${p.caption ? `<p class="muted" style="margin:8px 0 0">${esc(p.caption)}</p>` : ""}</div>`).join("")}</div>`);
+};
+views.login = async () => `
+  <h1>Сурагчийн нэвтрэх</h1>
+  <p class="muted">Багшийн өгсөн нэвтрэх нэр, нууц үгээ ашиглана уу.</p>
+  <div class="card">
+    <label>Нэвтрэх нэр</label><input id="lu" autocomplete="username">
+    <label>Нууц үг</label><input id="lp" type="password" autocomplete="current-password">
+    <button onclick="login()">Нэвтрэх</button>
+    <p id="lerr" class="err"></p>
+  </div>
+  ${student ? `<p class="ok">Нэвтэрсэн: ${esc(student.name)}. <button class="ghost" onclick="logout()">Гарах</button></p>` : ""}`;
+
+window.login = async () => {
+  const u = val("lu").toLowerCase(), p = val("lp");
+  if (!u || !p) return say("lerr", "Нэвтрэх нэр, нууц үгээ оруулна уу.");
+  if (!db) return say("lerr", "Хичээлийн өгөгдлийн сан одоохондоо холбогдоогүй байна. Дахин оролдоно уу.");
+  const acc = await one("accounts", u);
+  if (!acc || acc.hash !== await sha(p)) return say("lerr", "Нэвтрэх нэр эсвэл нууц үг буруу байна.");
+  student = {username: u, name: acc.name};
+  location.hash = "#assignments";
+  route();
+};
+window.logout = () => { student = null; location.hash = "#home"; route(); };
+
+/* ---------- СУРАГЧИЙН ХУУДСУУД ---------- */
+views.files = async () => {
+  const folders = await all("folders");
+  const files = await all("files");
+  if (!folders.length) return `<h1>Файлууд</h1><p class="muted">Одоогоор файл алга.</p>`;
+  return `<h1>Файлууд</h1>` + folders.map(f => `
+    <div class="card"><h2>${esc(f.name)}</h2>
+      ${files.filter(x => x.folder === f.id).map(x => `<p><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a></p>`).join("") || '<p class="muted">Энэ хавтсанд файл алга.</p>'}
+    </div>`).join("");
+};
+
+views.assignments = async () => {
+  const list = await all("assignments");
+  const subs = await all("submissions");
+  return `<h1>Даалгавар</h1>` + (list.map(a => {
+    const mine = subs.find(s => s.id === student?.username + "_" + a.id);
+    return `<div class="card">
+      <h2>${esc(a.title)}</h2>
+      <p class="muted">Хугацаа: ${esc(a.due || "багштайгаа тодруулна уу")}</p>
+      <p>${esc(a.description)}</p>
+      ${mine ? `<p class="ok">Илгээсэн: ${new Date(mine.when).toLocaleString("mn-MN")}</p>` : ""}
+      <textarea id="sub_${esc(a.id)}" placeholder="Хариултаа бичих эсвэл холбоос буулгана уу">${esc(mine?.text || "")}</textarea>
+      <button onclick="submitWork('${esc(a.id)}')">Илгээх</button>
+      <p id="suberr_${esc(a.id)}"></p>
+    </div>`;
+  }).join("") || `<p class="muted">Одоогоор даалгавар алга.</p>`);
+};
+
+window.submitWork = async id => {
+  const text = val("sub_" + id);
+  if (!text) return say("suberr_" + id, "Илгээхээсээ өмнө хариултаа бичнэ үү.");
+  await db.collection("submissions").doc(student.username + "_" + id).set({
+    user: student.username, name: student.name, assignment: id, text, when: Date.now()
+  });
+  say("suberr_" + id, "Илгээлээ. Баярлалаа!", "ok");
+};
+
+views.tests = async () => {
+  const list = await all("tests");
+  if (testRun) return renderTest();
+  return `<h1>Шалгалт</h1>` + (list.map(t => `
+    <div class="card"><h2>${esc(t.title)}</h2>
+      <p class="muted">${t.questions.length} асуулт · ${t.minutes} минут</p>
+      <button onclick="startTest('${esc(t.id)}')">Шалгалт эхлүүлэх</button>
+    </div>`).join("") || `<p class="muted">Одоогоор шалгалт алга.</p>`);
+};
+
+window.startTest = async id => {
+  const t = (await all("tests")).find(x => x.id === id);
+  if (!t) return;
+  testRun = {test: t, answers: {}, endAt: Date.now() + t.minutes * 60000, done: false};
+  route();
+};
+
+function renderTest(){
+  const t = testRun.test;
+  setTimeout(() => {
+    tick = setInterval(() => {
+      const left = Math.max(0, testRun.endAt - Date.now());
+      const el = $("clock");
+      if (el) el.textContent = fmt(left);
+      if (left === 0 && !testRun.done) window.submitTest();
+    }, 500);
+  }, 0);
+  return `<h1>${esc(t.title)}</h1>
+    <div class="card" style="position:sticky;top:70px;z-index:2">Үлдсэн хугацаа: <span id="clock" class="timer">--:--</span></div>
+    ${t.questions.map((q, i) => `
+      <div class="card q"><b>${i+1}. ${esc(q.q)}</b>
+        ${q.options.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}" onchange="pick(${i},${j})" style="width:auto;margin-right:8px">${esc(o)}</label>`).join("")}
+      </div>`).join("")}
+    <button class="green" onclick="submitTest()">Шалгалтыг илгээх</button>
+    <p id="testres"></p>`;
+}
+const fmt = ms => { const s = Math.ceil(ms/1000); return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"); };
+window.pick = (i, j) => { testRun.answers[i] = j; };
+
+window.submitTest = async () => {
+  if (!testRun || testRun.done) return;
+  testRun.done = true;
+  clearInterval(tick);
+  const t = testRun.test;
+  const score = t.questions.reduce((n, q, i) => n + (testRun.answers[i] === q.answer ? 1 : 0), 0);
+  await db.collection("results").doc(student.username + "_" + t.id).set({
+    user: student.username, name: student.name, test: t.id, title: t.title, score, total: t.questions.length, when: Date.now()
+  });
+  const box = $("testres");
+  if (box) { box.className = "ok"; box.textContent = `Дууслаа. Таны оноо ${score} / ${t.questions.length}.`; }
+  testRun = null;
+  setTimeout(() => { if (location.hash === "#tests") route(); }, 2500);
+};
+
+views.chat = async () => `
+  <h1>Ангийн чат</h1>
+  <p class="muted">Анги хамтран ярилцаж, бие биедээ хүндэтгэлтэй хандаарай.</p>
+  <div class="card"><div id="msgs" class="muted">Зурвас ачаалж байна…</div></div>
+  <div class="card">
+    <textarea id="chatin" placeholder="Зурвас бичнэ үү"></textarea>
+    <button onclick="sendChat()">Илгээх</button>
+  </div>`;
+
+after.chat = async () => {
+  if (!db) return;
+  const q = db.collection("chat").orderBy("t", "asc").limit(200);
+  unsubChat = q.onSnapshot(snap => {
+    const box = $("msgs");
+    if (!box) return;
+    const rows = snap.docs.map(d => d.data());
+    box.className = "";
+    box.innerHTML = rows.length ? rows.map(m => `<div class="msg"><b>${esc(m.name)}</b> <span class="muted">${new Date(m.t).toLocaleTimeString("mn-MN")}</span><br>${esc(m.text)}</div>`).join("") : "Зурвас одоохондоо алга.";
+    box.scrollIntoView?.({block: "end"});
+  });
+};
+
+window.sendChat = async () => {
+  const text = val("chatin");
+  if (!text || !(student || teacher)) return;
+  const tn = await one("content", "teacher");
+  const name = student ? student.name : (tn?.name || "Багш Gin");
+  await db.collection("chat").add({name, text, t: Date.now()});
+  $("chatin").value = "";
+};
+
+/* ---------- БАГШИЙН ХУУДСУУД ---------- */
+views.grades = async () => {
+  const subs = await all("submissions");
+  const res = await all("results");
+  const accounts = await all("accounts");
+  return `<h1>Дүн</h1>
+    <p class="muted">Зөвхөн таны харах хуудас.</p>
+    <div class="card"><h2>Шалгалтын үр дүн</h2>
+      <table><tr><th>Сурагч</th><th>Шалгалт</th><th>Оноо</th><th>Огноо</th></tr>
+      ${res.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.title)}</td><td>${r.score}/${r.total}</td><td>${new Date(r.when).toLocaleDateString("mn-MN")}</td></tr>`).join("") || '<tr><td colspan="4" class="muted">Шалгалтын үр дүн одоохондоо алга.</td></tr>'}
+      </table></div>
+    <div class="card"><h2>Даалгаврын илгээлт</h2>
+      ${subs.map(s => `<div class="msg"><b>${esc(s.name)}</b> · даалгавар ${esc(s.assignment)}<br>${esc(s.text)}</div>`).join("") || '<p class="muted">Илгээлт одоохондоо алга.</p>'}
+    </div>
+    <div class="card"><h2>Дүн нэмэх</h2>
+      <label>Сурагчийн нэвтрэх нэр</label><input id="gu">
+      <label>Гарчиг</label><input id="gt" placeholder="Эссе 1">
+      <label>Оноо</label><input id="gs" placeholder="85">
+      <button onclick="addGrade()">Дүн хадгалах</button>
+      <p id="gerr"></p>
+    </div>
+    <div class="card"><h2>Сурагчид</h2>
+      <p class="muted">${accounts.map(a => esc(a.id) + " (" + esc(a.grade || "анги байхгүй") + ")").join(", ") || "Сурагч алга. Удирдлага хуудсанд нэмнэ үү."}</p>
+    </div>`;
+};
+
+window.addGrade = async () => {
+  const u = val("gu").toLowerCase(), t = val("gt"), s = val("gs");
+  if (!u || !t || !s) return say("gerr", "Бүх талбарыг бөглөнө үү.");
+  const ref = db.collection("grades").doc(u);
+  const cur = await ref.get();
+  const items = cur.exists ? (cur.data().items || []) : [];
+  items.push({title: t, score: s, when: Date.now()});
+  await ref.set({items});
+  say("gerr", "Хадгаллаа.", "ok");
+};
+
+views.manage = async () => `
+  <h1>Удирдлага</h1>
+  <p class="muted">Зөвхөн таны харах хуудас. Бүлгүүдийг дарааллаар нь бөглөнө үү.</p>
+  <div class="sec-title"><span>01</span>Нүүр хуудас</div>
+  <div class="card"><h2>Баннерын текст</h2>
+    <p class="muted">Баннер дээрх жижиг шошго, том гарчиг, тайлбарыг энд засна уу. Хадгалсны дараа Нүүр хуудасаа шалгана уу. Баннерын доорх бусад текстийг Хуудасны текст засах хэсэгт Нүүр сонгож засна.</p>
+    <label>Жижиг шошго</label><input id="bpill" placeholder="Англи хэлний багш">
+    <label>Том гарчиг</label><input id="btitle" placeholder="GinGlish">
+    <label>Тайлбар</label><textarea id="blead" placeholder="Баннер дээрх богино тайлбар"></textarea>
+    <button onclick="saveBannerText()">Хадгалах</button>
+    <p id="bterr"></p>
+  </div>
+  
+  <div class="card"><h2>Хөдөлгөөнт мөрийн үгс</h2>
+    <p class="muted">Баннерын доорх хөдөлгөөнт мөрийн үгсийг шинэ мөрөнд бичнэ үү эсвэл · тэмдэгтээр засна уу.</p>
+    <textarea id="tkt" placeholder="Идиом · Сонсох · Ярих · Бичих"></textarea>
+    <button onclick="saveTicker()">Хадгалах</button>
+    <p id="tkerr"></p>
+  </div>
+  
+  <div class="card"><h2>Нүүрийн гурван карт</h2>
+    <p class="muted">Эхний мөр нь картын гарчиг, дараагийн мөрүүд тайлбар болно.</p>
+    <label>Карт 1</label><textarea id="hc0"></textarea>
+    <label>Карт 2</label><textarea id="hc1"></textarea>
+    <label>Карт 3</label><textarea id="hc2"></textarea>
+    <button onclick="saveHomeCards()">Хадгалах</button>
+    <p id="hcerr"></p>
+  </div>
+  
+  <div class="card"><h2>Баннер нэмэх</h2>
+    <p class="muted">Нүүр хуудасны дээд хэсэгт гарах зургууд. Олон зураг нэмбэл автоматаар солигдоно. Хэвтээ, өндөр чанартай зураг сайн харагдана.</p>
+    <label>Зураг</label><input id="bfile" type="file" accept="image/*">
+    <button onclick="addBanner()">Баннер нэмэх</button>
+    <p id="berr"></p>
+    <div id="blist" class="grid" style="margin-top:14px"></div>
+  </div>
+  
+  <div class="sec-title"><span>02</span>Текст ба зураг</div>
+  <div class="card"><h2>Хуудасны текст засах</h2>
+    <p class="muted">Нүүр, Миний тухай, Хичээлүүд, Холбоо барих хуудасны текстийг энд өөрчилнө. Текстээ бичээд доорх Хадгалах товчийг дарна уу.</p>
+    <label>Хуудас</label><select id="cp" onchange="loadPage()"><option value="home">Нүүр</option><option value="about">Миний тухай</option><option value="lessons">Хичээлүүд</option><option value="news">Мэдээ</option><option value="parents">Эцэг эхийн булан</option><option value="contact">Холбоо барих</option></select>
+    <label>Текст (догол мөр хооронд хоосон мөр үлдээнэ үү). Энэ текст нь хуудасны анхдагч агуулгыг бүрэн солино. Хуудсыг анхдагч болгохын тулд Анхдагч руу буцаах дарна уу.</label>
+    <textarea id="ct" style="min-height:200px"></textarea>
+    <button onclick="savePage()">Хадгалах</button> <button class="ghost" onclick="resetPage()">Анхдагч руу буцаах</button>
+    <p id="cerr"></p>
+  </div>
+  
+  <div class="card"><h2>Миний нэр (чатанд харагдах нэр)</h2>
+    <p class="muted">Энд бичсэн нэр таны чатын мессеж дээр харагдана. Өмнө илгээсэн мессежийн нэр өөрчлөгдөхгүй.</p>
+    <label>Нэр</label><input id="tname" placeholder="Жишээ нь: Gin">
+    <button onclick="saveTeacherName()">Хадгалах</button>
+    <p id="tnerr"></p>
+  </div>
+  
+  <div class="card"><h2>Портфолио зураг нэмэх</h2>
+    <p class="muted">Зураг сонгоод тайлбараа бичнэ үү. Зураг Миний тухай хуудасны доод хэсэгт харагдана.</p>
+    <label>Зураг</label><input id="pfile" type="file" accept="image/*">
+    <label>Тайлбар</label><input id="pcap" placeholder="Жишээ нь: Бүлгийн хичээл, 2026">
+    <button onclick="addPhoto()">Зураг нэмэх</button>
+    <p id="perr"></p>
+    <div id="plist" class="grid" style="margin-top:14px"></div>
+  </div>
+  
+  <div class="sec-title"><span>03</span>Хичээл</div>
+  <div class="card"><h2>Хичээл нэмэх (зурагтай)</h2>
+    <p class="muted">Хичээлүүд хуудсанд зураг, гарчиг, тайлбартай хичээл нэмнэ. Зураг заавал биш.</p>
+    <label>Гарчиг</label><input id="ltitle" placeholder="Жишээ нь: Break the ice">
+    <label>Тайлбар</label><textarea id="ltext" placeholder="Хичээлийн тухай товч тайлбар"></textarea>
+    <label>Ангилал</label><select id="lgroup"><option value="1-5">1–5-р анги</option><option value="6-9">6–9-р анги</option><option value="10-12">10–12-р анги</option><option value="free">Чөлөөт судлал (ангиас үл хамаарна)</option></select>
+    <label>YouTube видеоны холбоос (заавал биш)</label><input id="lvideo" placeholder="https://youtube.com/watch?v=...">
+    <label>Зураг (заавал биш): JPG эсвэл PNG, хэвтээ, 1600×900 пикселээс бага, 2 MB-аас бага байна.</label><input id="lfile" type="file" accept="image/*">
+    <label>Аудио (заавал биш): MP3, 10 MB-аас бага байна.</label><input id="laudio" type="file" accept="audio/*">
+    <label>Видео (заавал биш): MP4, 20 MB-аас бага байх ёстой. Том бол доорх YouTube холбоосыг ашиглана уу.</label><input id="lvfile" type="file" accept="video/*">
+    <label>Баримт: Word, Excel, PowerPoint, PDF (20 MB-аас бага)</label><input id="ldoc" type="file" accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.txt,.csv">
+    <label>Canva эсвэл Google Slides холбоос (заавал биш)</label><input id="llink" placeholder="https://...">
+    <button onclick="addLesson()">Хичээл нэмэх</button>
+    <p id="lerr2"></p>
+    <div id="llist" class="grid" style="margin-top:14px"></div>
+  </div>
+  
+  <div class="sec-title"><span>04</span>Даалгавар ба шалгалт</div>
+  <div class="card"><h2>Даалгавар үүсгэх</h2>
+    <p class="muted">Даалгавар нийтлэгдсэний дараа сурагчид Даалгавар хуудаснаа харж, хариултаа илгээнэ. Дүнг та Дүн хуудаснаас харна.</p>
+    <label>Гарчиг</label><input id="at">
+    <label>Хугацаа (жишээ нь: 2026-12-05)</label><input id="ad">
+    <label>Зааварчилгаа (сурагчдад харагдах тайлбар)</label><textarea id="adesc" placeholder="Жишээ нь: Өөрийн гэр бүлийн тухай 5 өгүүлбэр англиар бичнэ үү."></textarea>
+    <button onclick="addAssignment()">Даалгавар нийтлэх</button>
+    <p id="aerr"></p>
+  </div>
+  
+  <div class="card"><h2>Шалгалт үүсгэх</h2>
+  <p class="muted">Гарчиг, хугацаа оруулаад асуулт бүрийг нэмнэ. Хариулт бүрийн хажуух тойргоос зөв хариултаа сонгоно уу.</p>
+  <label>Шалгалтын гарчиг</label><input id="tt" placeholder="Жишээ нь: 1-р хичээлийн шалгалт">
+  <label>Хугацаа (минут)</label><input id="tm" type="number" value="20" min="1">
+  <div id="qs"></div>
+  <button class="ghost" onclick="addQ()">+ Асуулт нэмэх</button>
+  <button onclick="saveTest()">Шалгалт нийтлэх</button>
+  <p id="terr"></p>
+  <h2 style="margin-top:22px">Нийтлэгдсэн шалгалтууд</h2>
+  <div id="tlist"></div>
+  </div>
+  <div class="sec-title"><span>05</span>Мэдээ ба эцэг эх</div>
+  <div class="card"><h2>Мэдээ нийтлэх</h2>
+    <p class="muted">Мэдээ нь Мэдээ хуудсанд харагдаж, эцэг эх сэтгэгдэл бичих боломжтой болно.</p>
+    <label>Гарчиг</label><input id="ptitle">
+    <label>Агуулга</label><textarea id="ptext"></textarea>
+    <label>Зураг (заавал биш): JPG эсвэл PNG, хэвтээ, 1600×900 пикселээс бага, 2 MB-аас бага.</label><input id="pimg" type="file" accept="image/*">
+    <button onclick="addPost()">Нийтлэх</button>
+    <p id="pperr"></p>
+  </div>
+  
+  <div class="sec-title"><span>06</span>Сурагч</div>
+  <div class="card"><h2>Сурагч нэмэх</h2>
+    <label>Нэвтрэх нэр</label><input id="nu">
+    <label>Бүтэн нэр</label><input id="nn">
+    <label>Анги (жишээ нь 6-р анги)</label><input id="ng">
+    <label>Нууц үг</label><input id="np" type="password">
+    <button onclick="addStudent()">Бүртгэл үүсгэх</button>
+    <p id="nerr"></p>
+  </div>
+  
+  <div class="card"><h2>Сурагчид</h2>
+    <p class="muted">Сурагчийн мэдээллийг энд харж, засах боломжтой. Анги бичихдээ жишээ нь: 6-р анги гэж бичнэ үү.</p>
+    <div id="stlist" style="overflow-x:auto"></div>
+    <div id="sedit" style="display:none;margin-top:16px">
+      <div id="sdetail"></div>
+      <label>Нэвтрэх нэр</label><input id="su" disabled>
+      <label>Нэр</label><input id="sn">
+      <label>Анги</label><input id="sg">
+      <label>Шинэ нууц үг (хоосон бол өөрчлөгдөхгүй)</label><input id="sp" type="password">
+      <button onclick="saveStudent()">Хадгалах</button>
+      <button class="ghost" onclick="deleteStudent()">Устгах</button>
+      <p id="serr"></p>
+    </div>
+  </div>
+  
+  <div class="sec-title"><span>07</span>Карт</div>
+  <div class="card"><h2>Картын сан</h2>
+    <p class="muted">Өөрийн зургаар карт үүсгэнэ. Зургийн харьцаа: 3:4 (босоо). Жишээ нь 600×800 эсвэл 900×1200 пиксель. JPG эсвэл PNG, 2 MB-аас бага.</p>
+    <label>Картын нэр</label><input id="cname">
+    <label>Ховор байдал</label><select id="crar"><option value="normal">Normal (энгийн)</option><option value="rare">Rare (ховор)</option><option value="legendary">Legendary (домгийн)</option><option value="mythic">Mythic (өвөрцөг)</option></select>
+    <label>Дараалал (1, 2, 3…): сурагчид энэ дараалалаар өгөгдөнэ</label><input id="cnum" type="number" min="1">
+    <label>Зураг</label><input id="cfile" type="file" accept="image/*">
+    <button onclick="addCard()">Карт нэмэх</button>
+    <p id="cerr2"></p>
+    <div id="clist" class="grid" style="margin-top:14px"></div>
+  </div>
+  
+  <div class="card"><h2>Карт өгөх</h2>
+    <p class="muted">Картын дугаарыг сонгоод сурагчид өгнө. Нэг сурагч нэг картыг хоёр удаа авахгүй.</p>
+    <label>Сурагч</label><select id="gstu"></select>
+    <label>Карт (дугаараар)</label><select id="gcard"></select>
+    <button onclick="giveCard()">Энэ картыг өгөх</button>
+    <p id="gerr2"></p>
+  </div>
+  
+  `;
+
+after.manage = async () => {
+  if ($("qs") && !$("qs").children.length) addQ();
+  renderTests();
+  if (!$("btitle").dataset.ready) { $("btitle").dataset.ready = "1"; loadBannerText(); loadTicker(); loadHomeCards(); }
+  renderBanners();
+  renderLessons();
+  renderStudents();
+  renderCards();
+  renderPhotos();
+  if (!$("ct").dataset.ready) { $("ct").dataset.ready = "1"; loadPage(); one("content", "teacher").then(t => { if (t?.name && $("tname")) $("tname").value = t.name; }); }
+  const folders = await all("folders");
+  const sel = $("fsel");
+  if (sel) sel.innerHTML = folders.map(f => `<option value="${esc(f.id)}">${esc(f.name)}</option>`).join("") || `<option value="">Эхлээд хэсэг үүсгэнэ үү</option>`;
+};
+
+const DEFAULTS = {
+  parents: "Эцэг эхэд зориулсан мэдээлэл. Хүүхдийн хичээлийн зорилго, хэрхэн туслах талаар энд бичнэ үү.",
+  news: "",
+  home: "Сайн байна уу, би Gin, англи хэлний багш.\n\nХэл сурах нь сонирхолтой, тайван байх ёстой гэж би боддог. Энэ ангид бид уншиж, ярьж, бичиж, сонсдог бөгөөд видео, тоглоом, шалгалтыг ашиглан дасгалыг хөгжилтэй болгодог.\n\nЦэсээр хичээл, даалгавар, шалгалт харах, багшийн портфолиог үзэх боломжтой.",
+  about: "Би англи хэлний багш Gin.\n\n[Энд өөрийн 100–150 үгийн товч намтараа бичнэ үү.]\n\nБоловсрол, ажлын туршлага, ур чадвар энд орно.\n\nСурагчид хэрхэн хамгийн сайн суралцдаг талаараа бичнэ үү.",
+  lessons: "Хичээлийн материал, видео, слайд.\n\nИдиом хэллэгүүд өдөр тутмын англи хэлэнд: хичээлийн видео, слайд, дасгал. YouTube болон Google Slides холбоосоо энд нэмнэ үү.\n\nСонсох дасгал: сонсох дасгалд зориулсан богино подкаст. YouTube холбоосоо энд нэмнэ үү.\n\nПрактик тест: Quizizz, Kahoot, Wordwall эсвэл Google Forms дээрх тестийн холбоосуудаа энд нэмнэ үү.",
+  contact: "Имэйл: сургуулийн имэйл хаягаа энд бичнэ үү\n\nАжлын цаг: Өдөр, цагаа энд нэмнэ үү\n\nНийгмийн сүлжээ: Холбоосоо энд нэмнэ үү"
+};
+window.loadPage = async () => {
+  const key = val("cp");
+  const saved = await one("content", key);
+  $("ct").value = saved?.text || DEFAULTS[key];
+};
+window.savePage = async () => {
+  const key = val("cp"), text = ($("ct").value || "").trim();
+  if (!text) return say("cerr", "Эхлээд текст бичнэ үү.");
+  await db.collection("content").doc(key).set({text});
+  say("cerr", "Хадгаллаа. Цэснээс тухайн хуудсыг нээж шалгана уу.", "ok");
+};
+window.resetPage = async () => {
+  await db.collection("content").doc(val("cp")).set({text: ""});
+  $("ct").value = DEFAULTS[val("cp")]; say("cerr", "Анхдагч текст сэргээгдлээ.", "ok");
+};
+
+window.loadHomeCards = async () => {
+  const hc = (await one("content", "homecards")) || {};
+  const defaults = ["Хичээлийн хуваарь\nӨдөр, цагаа энд нэмнэ үү.", "Зарлал\nЧухал мэдээ энд гарна.", "Тусламж хэрэгтэй юу?\nХолбоо барих хуудаснаас дамжуулан зурвас илгээнэ үү."];
+  [0, 1, 2].forEach(i => { $("hc" + i).value = hc["c" + i] ? hc["c" + i].title + "\n" + hc["c" + i].text : defaults[i]; });
+};
+window.saveHomeCards = async () => {
+  const data = {};
+  [0, 1, 2].forEach(i => { const lines = ($("hc" + i).value || "").split("\n"); data["c" + i] = {title: (lines.shift() || "").trim(), text: lines.join("\n").trim()}; });
+  await db.collection("content").doc("homecards").set(data);
+  say("hcerr", "Хадгаллаа. Нүүр хуудасаа дахин нээж шалгана уу.", "ok");
+};
+window.addLesson = async () => {
+  const t = val("ltitle");
+  if (!t) return say("lerr2", "Гарчиг бичнэ үү.");
+  const f = $("lfile").files[0];
+  let url = "";
+  if (f) {
+    const assets = await CL.use("assets");
+    if (!assets) return say("lerr2", "Зураг оруулах боломжгүй байна.");
+    say("lerr2", "Оруулж байна…", "muted");
+    url = (await assets.upload(f)).url;
+  }
+  await db.collection("lessons").add({title: t, text: ($("ltext").value || "").trim(), url, when: Date.now()});
+  $("ltitle").value = "";
+  $("ltext").value = "";
+  $("lfile").value = "";
+  say("lerr2", "Хичээл нэмэгдлээ.", "ok");
+  renderLessons();
+};
+window.renderLessons = async () => {
+  const el = $("llist");
+  if (!el) return;
+  const ls = await all("lessons");
+  el.innerHTML = ls.map(l => `<div><h2>${esc(l.title)}</h2>${l.url ? `<img src="${esc(l.url)}" alt="" style="width:100%;border-radius:10px;margin:8px 0;display:block">` : ""}<p class="muted">${esc(l.text)}</p><button class="ghost" onclick="delLesson('${esc(l.id)}')">Устгах</button></div>`).join("") || '<p class="muted">Хичээл одоохондоа алга.</p>';
+};
+window.delLesson = async id => {
+  await db.collection("lessons").doc(id).delete();
+  renderLessons();
+};
+after.lessons = async () => {
+  const ls = await all("lessons");
+  if (!ls.length) return;
+  $("main").insertAdjacentHTML("beforeend", `<h2 style="margin-top:28px">Хичээлүүд</h2><div class="grid">${ls.map(l => `<div class="card">${l.url ? `<img src="${esc(l.url)}" alt="" style="width:100%;border-radius:10px;margin-bottom:10px;display:block">` : ""}<h2>${esc(l.title)}</h2><p class="muted" style="white-space:pre-line">${esc(l.text)}</p></div>`).join("")}</div>`);
+};
+const GLABEL = {"1-5": "1–5-р анги", "6-9": "6–9-р анги", "10-12": "10–12-р анги", "free": "Чөлөөт судлал"};
+const groupOf = g => { const n = parseInt(String(g || "").match(/\d+/)?.[0]); if (!n) return "free"; return n <= 5 ? "1-5" : n <= 9 ? "6-9" : "10-12"; };
+const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{6,})/); return m ? m[1] : ""; };
+window.filterLessons = g => document.querySelectorAll("[data-g]").forEach(el => { el.style.display = (g === "all" || el.dataset.g === g) ? "" : "none"; });
+const lessonCard = l => {
+  const g = l.group || "free", id = ytId(l.video);
+  return `<div class="card" data-g="${g}">
+    <span class="tag">${esc(GLABEL[g] || GLABEL.free)}</span>
+    ${l.url ? `<img src="${esc(l.url)}" alt="" style="width:100%;border-radius:10px;margin:10px 0;display:block">` : ""}
+    ${id ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(l.title)}" style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin:10px 0" allowfullscreen></iframe>` : ""}
+    ${l.videoFile ? `<video controls playsinline preload="metadata" src="${esc(l.videoFile)}" style="width:100%;border-radius:12px;margin:10px 0;background:#000;aspect-ratio:16/9"></video>` : ""}
+    ${l.audio ? `<audio controls src="${esc(l.audio)}" style="width:100%;margin:10px 0"></audio>` : ""}
+    <h2>${esc(l.title)}</h2>
+    <p class="muted" style="white-space:pre-line">${esc(l.text)}</p>
+    ${l.docFile ? `<p><a class="btn ghost" href="${esc(l.docFile)}" target="_blank" rel="noopener">Баримт татах: ${esc(l.docName || "файл")}</a></p>` : ""}
+    ${l.link ? `<p><a class="btn" href="${esc(l.link)}" target="_blank" rel="noopener">Canva / Slides нээх</a></p>` : ""}
+    ${l.video ? `<a href="${esc(l.video)}" target="_blank" rel="noopener">YouTube-д үзэх</a>` : ""}
+  </div>`;
+};
+after.lessons = async () => {
+  const acc = student ? await one("accounts", student.username) : null;
+  const own = groupOf(acc?.grade);
+  const allowed = teacher ? ["1-5", "6-9", "10-12", "free"] : student ? [own, "free"] : ["free"];
+  const ls = (await all("lessons")).filter(l => allowed.includes(l.group || "free"));
+  if (!ls.length) return;
+  const tabs = ["all", ...new Set(allowed)].map(g => `<button class="ghost" onclick="filterLessons('${g}')">${g === "all" ? "Бүгд" : GLABEL[g]}</button>`).join(" ");
+  $("main").insertAdjacentHTML("beforeend", `<h2 style="margin-top:28px">Хичээлүүд</h2><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${tabs}</div><div class="grid">${ls.map(lessonCard).join("")}</div>`);
+};
+window.addLesson = async () => {
+  const t = val("ltitle");
+  if (!t) return say("lerr2", "Гарчиг бичнэ үү.");
+  const f = $("lfile").files[0], a = $("laudio").files[0];
+  try {
+    let url = "", audio = "";
+    if (f || a) {
+      const assets = await CL.use("assets");
+      if (!assets) return say("lerr2", "Файл оруулах боломжгүй байна.");
+      if (f) { say("lerr2", "Зураг оруулж байна…", "muted"); url = (await assets.upload(f)).url; }
+      if (a) { say("lerr2", "Аудио оруулж байна…", "muted"); audio = (await assets.upload(a)).url; }
+    }
+    await db.collection("lessons").add({title: t, text: ($("ltext").value || "").trim(), group: val("lgroup") || "free", video: val("lvideo"), url, audio, when: Date.now()});
+    ["ltitle", "ltext", "lvideo"].forEach(id => $(id).value = "");
+    $("lfile").value = "";
+    $("laudio").value = "";
+    say("lerr2", "Хичээл нэмэгдлээ.", "ok");
+    renderLessons();
+  } catch (e) { say("lerr2", "Алдаа гарлаа: " + e.message); }
+};
+window.renderLessons = async () => {
+  const el = $("llist");
+  if (!el) return;
+  const ls = await all("lessons");
+  el.innerHTML = ls.map(l => `<div><span class="tag">${esc(GLABEL[l.group || "free"])}</span><h2>${esc(l.title)}</h2><p class="muted">${esc(l.text)}</p><button class="ghost" onclick="delLesson('${esc(l.id)}')">Устгах</button></div>`).join("") || '<p class="muted">Хичээл одоохондоа алга.</p>';
+};
+views.parent = async () => {
+  const results = (await all("results")).filter(r => r.user === pUser.child);
+  const subs = (await all("submissions")).filter(s => s.user === pUser.child);
+  const total = (await all("assignments")).length;
+  const pct = r => Math.round(100 * r.score / Math.max(1, r.total));
+  const avg = results.length ? Math.round(results.reduce((n, r) => n + pct(r), 0) / results.length) : 0;
+  const bars = results.map(r => `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between"><span>${esc(r.title)}</span><span>${r.score}/${r.total}</span></div><div style="background:#0c141b;border-radius:999px;height:10px;overflow:hidden"><div style="height:100%;width:${pct(r)}%;background:linear-gradient(90deg,var(--blue),var(--green))"></div></div></div>`).join("");
+  return `<h1>Эцэг эх</h1><p class="muted">Хүүхдийн сурлагын явц: ${esc(pUser.child)}</p>
+    <div class="grid">
+      <div class="card"><h2>Шалгалтын дундаж</h2><p style="font-size:40px;margin:0">${avg}%</p></div>
+      <div class="card"><h2>Илгээсэн даалгавар</h2><p style="font-size:40px;margin:0">${subs.length} / ${total}</p></div>
+      <div class="card"><h2>Өгсөн шалгалт</h2><p style="font-size:40px;margin:0">${results.length}</p></div>
+    </div>
+    <div class="card"><h2>Шалгалтын график</h2>${bars || '<p class="muted">Шалгалтын үр дүн одоохондоа алга.</p>'}</div>`;
+};
+views.news = async () => {
+  const ps = (await all("posts")).sort((a, b) => b.when - a.when);
+  return `<h1>Мэдээ</h1><p class="muted">Сургуулийн мэдээ, зураг, зарлал. Сэтгэгдэл үлдээж болно.</p>` + (ps.map(p => `<div class="card"><span class="tag">${new Date(p.when).toLocaleDateString("mn-MN")}</span><h2>${esc(p.title)}</h2>${p.url ? `<img src="${esc(p.url)}" alt="" style="width:100%;border-radius:10px;margin:10px 0;display:block">` : ""}<p style="white-space:pre-line">${esc(p.text)}</p><div id="cm_${esc(p.id)}"></div></div>`).join("") || '<p class="muted">Мэдээ одоохондоа алга.</p>');
+};
+after.news = async () => {
+  const cs = await all("comments");
+  (await all("posts")).forEach(p => {
+    const el = $("cm_" + p.id);
+    if (!el) return;
+    const mine = cs.filter(c => c.post === p.id).sort((a, b) => a.when - b.when);
+    el.innerHTML = `<h2 style="font-size:16px;margin-top:16px">Сэтгэгдэл (${mine.length})</h2>` +
+      mine.map(c => `<div class="msg"><b>${esc(c.name)}</b> <span class="muted">${new Date(c.when).toLocaleDateString("mn-MN")}</span><br>${esc(c.text)}${teacher ? ` <button class="ghost" onclick="delComment('${esc(c.id)}')">Устгах</button>` : ""}</div>`).join("") +
+      (pUser ? `<textarea id="ct_${esc(p.id)}" placeholder="Сэтгэгдэл бичих"></textarea><button onclick="postComment('${esc(p.id)}')">Илгээх</button><p id="ce_${esc(p.id)}"></p>` : '<p class="muted">Сэтгэгдэл бичихийн тулд эцэг эхийн эрхээр нэвтэрнэ үү.</p>');
+  });
+};
+window.postComment = async postId => {
+  const t = ($("ct_" + postId).value || "").trim();
+  if (!t) return say("ce_" + postId, "Сэтгэгдэл бичнэ үү.");
+  await db.collection("comments").add({post: postId, name: pUser.name, text: t, when: Date.now()});
+  route();
+};
+window.delComment = async id => {
+  await db.collection("comments").doc(id).delete();
+  route();
+};
+window.addPost = async () => {
+  const t = val("ptitle");
+  if (!t) return say("pperr", "Гарчиг бичнэ үү.");
+  const f = $("pimg").files[0];
+  try {
+    let url = "";
+    if (f) {
+      const assets = await CL.use("assets");
+      if (!assets) return say("pperr", "Зураг оруулах боломжгүй байна.");
+      say("pperr", "Зураг оруулж байна…", "muted");
+      url = (await assets.upload(f)).url;
+    }
+    await db.collection("posts").add({title: t, text: ($("ptext").value || "").trim(), url, when: Date.now()});
+    $("ptitle").value = ""; $("ptext").value = ""; $("pimg").value = "";
+    say("pperr", "Мэдээ нийтлэгдлээ.", "ok");
+  } catch (e) { say("pperr", "Алдаа гарлаа: " + e.message); }
+};
+window.addParent = async () => {
+  const u = val("pu").toLowerCase(), c = val("pc").toLowerCase(), p = val("pp");
+  if (!/^[a-z0-9_.-]{3,30}$/.test(u)) return say("parerr", "Эцэг эхийн нэвтрэх нэр буруу байна.");
+  if (p.length < 6) return say("parerr", "Нууц үг хамгийн багадаа 6 тэмдэгт байна.");
+  await db.collection("accounts").doc(u).set({role: "parent", name: val("pn"), child: c, hash: await sha(p)});
+  say("parerr", "Бүртгэл үүслээ.", "ok");
+};
+window.login = async () => {
+  const u = val("lu").toLowerCase(), p = val("lp");
+  if (!u || !p) return say("lerr", "Нэвтрэх нэр, нууц үгээ оруулна уу.");
+  if (!db) return say("lerr", "Хичээлийн өгөгдлийн сан одоохондоа холбогдоогүй байна. Дахин оролдоно уу.");
+  const acc = await one("accounts", u);
+  if (!acc || acc.hash !== await sha(p)) return say("lerr", "Нэвтрэх нэр эсвэл нууц үг буруу байна.");
+  if (acc.role === "parent") { pUser = {username: u, name: acc.name, child: acc.child}; student = null; location.hash = "#parent"; route(); return; }
+  student = {username: u, name: acc.name};
+  pUser = null;
+  location.hash = "#assignments";
+  route();
+};
+window.logout = () => { student = null; pUser = null; location.hash = "#home"; route(); };
+window.renderStudents = async () => {
+  const el = $("stlist");
+  if (!el) return;
+  const accs = (await all("accounts")).filter(a => a.role !== "parent");
+  const subs = await all("submissions");
+  const res = await all("results");
+  el.innerHTML = accs.length ? `<table><tr><th>Нэвтрэх нэр</th><th>Нэр</th><th>Анги</th><th>Даалгавар</th><th>Шалгалт</th><th></th></tr>` +
+    accs.map(a => `<tr><td>${esc(a.id)}</td><td>${esc(a.name)}</td><td>${esc(a.grade || "-")}</td><td>${subs.filter(s => s.user === a.id).length}</td><td>${res.filter(r => r.user === a.id).length}</td><td><button class="ghost" onclick="editStudent('${esc(a.id)}')">Засах</button></td></tr>`).join("") + "</table>" : '<p class="muted">Сурагч алга.</p>';
+};
+window.editStudent = async id => {
+  const a = await one("accounts", id);
+  if (!a) return;
+  $("sedit").style.display = "";
+  $("su").value = id;
+  $("sn").value = a.name || "";
+  $("sg").value = a.grade || "";
+  $("sp").value = "";
+  $("serr").textContent = "";
+  const res = (await all("results")).filter(r => r.user === id);
+  const subs = (await all("submissions")).filter(s => s.user === id);
+  $("sdetail").innerHTML = `<h2>${esc(a.name)} (${esc(id)})</h2>` +
+    `<p class="muted">Шалгалт: ${res.map(r => `${esc(r.title)} ${r.score}/${r.total}`).join(", ") || "байхгүй"}</p>` +
+    `<p class="muted">Даалгавар: ${subs.map(s => esc(s.assignment)).join(", ") || "байхгүй"}</p>`;
+  $("sedit").scrollIntoView?.({block: "start"});
+};
+window.saveStudent = async () => {
+  const id = val("su");
+  const a = await one("accounts", id);
+  if (!a) return say("serr", "Бүртгэл олдсонгүй.");
+  const data = {...a, name: val("sn"), grade: val("sg")};
+  const p = val("sp");
+  if (p) {
+    if (p.length < 6) return say("serr", "Нууц үг хамгийн багадаа 6 тэмдэгт байна.");
+    data.hash = await sha(p);
+  }
+  try {
+    await db.collection("accounts").doc(id).set(data);
+    say("serr", "Хадгаллаа.", "ok");
+    renderStudents();
+  } catch (e) { say("serr", "Алдаа гарлаа: " + e.message); }
+};
+window.deleteStudent = async () => {
+  const id = val("su");
+  if (!confirm("Энэ сурагчийн бүртгэлийг устгах уу? Бүртгэл буцахгүй.")) return;
+  try {
+    await db.collection("accounts").doc(id).delete();
+    $("sedit").style.display = "none";
+    renderStudents();
+  } catch (e) { say("serr", "Алдаа гарлаа: " + e.message); }
+};
+const RLABEL = {normal: "Normal", rare: "Rare", legendary: "Legendary", mythic: "Mythic"};
+const cardHTML = c => `<div class="pcard r-${esc(c.rarity)}"><span class="pnum">#${esc(c.num)}</span><img src="${esc(c.url)}" alt="${esc(c.name)}"><div class="pname">${esc(c.name)}</div><span class="prar">${RLABEL[c.rarity] || "Normal"}</span></div>`;
+views.cards = async () => {
+  const u = student?.username || "";
+  const cards = await all("cards");
+  const mine = (await all("awards")).filter(a => a.user === u).map(a => cards.find(c => c.id === a.card)).filter(Boolean);
+  return `<h1>Миний карт</h1><p class="muted">Даалгавараа биелүүлсэндээ авсан шагналууд.</p><div class="grid">${mine.map(cardHTML).join("") || '<p class="muted">Карт одоохондоо алга.</p>'}</div>`;
+};
+window.addCard = async () => {
+  const name = val("cname"), rarity = val("crar"), num = Number(val("cnum"));
+  const f = $("cfile").files[0];
+  if (!name || !f || !num) return say("cerr2", "Нэр, дараалал, зургийг оруулна уу.");
+  try {
+    const assets = await CL.use("assets");
+    if (!assets) return say("cerr2", "Зураг оруулах боломжгүй байна.");
+    say("cerr2", "Оруулж байна…", "muted");
+    const up = await assets.upload(f);
+    await db.collection("cards").add({name, rarity, num, url: up.url, when: Date.now()});
+    $("cname").value = ""; $("cnum").value = ""; $("cfile").value = "";
+    say("cerr2", "Карт нэмэгдлээ.", "ok");
+    renderCards();
+  } catch (e) { say("cerr2", "Алдаа гарлаа: " + e.message); }
+};
+let cardPage = 0;
+window.renderCards = async () => {
+  const el = $("clist");
+  if (!el) return;
+  const cs = (await all("cards")).sort((a, b) => (a.num || 0) - (b.num || 0));
+  const pages = Math.max(1, Math.ceil(cs.length / 9));
+  cardPage = Math.min(cardPage, pages - 1);
+  const count = r => cs.filter(c => c.rarity === r).length;
+  const slice = cs.slice(cardPage * 9, cardPage * 9 + 9);
+  el.innerHTML = cs.length ? `<p class="muted">Цуглуулга: Normal ${count("normal")} · Rare ${count("rare")} · Legendary ${count("legendary")} · Mythic ${count("mythic")} (нийт ${cs.length})</p><div class="grid cgrid">` + slice.map(c => `<div>${cardHTML(c)}<p class="muted" style="margin:6px 0">Дугаар: ${esc(c.num)}</p><button class="ghost" onclick="delCard('${esc(c.id)}')">Устгах</button></div>`).join("") + `</div><div class="pager"><button class="ghost" onclick="cardPageGo(-1)" ${cardPage === 0 ? "disabled" : ""}>← Өмнөх</button><span class="muted">Хуудас ${cardPage + 1} / ${pages} · 9 карт хуудас тутамд</span><button class="ghost" onclick="cardPageGo(1)" ${cardPage >= pages - 1 ? "disabled" : ""}>Дараах →</button></div>` : '<p class="muted">Карт одоохондоо алга.</p>';
+  $("gcard").innerHTML = cs.map(c => `<option value="${esc(c.id)}">#${esc(c.num)} · ${esc(c.name)} (${RLABEL[c.rarity] || "Normal"})</option>`).join("");
+  const accs = (await all("accounts")).filter(a => a.role !== "parent");
+  $("gstu").innerHTML = accs.map(a => `<option value="${esc(a.id)}">${esc(a.name)} (${esc(a.id)})</option>`).join("");
+};
+window.cardPageGo = d => { cardPage += d; renderCards(); };
+window.giveCard = async () => {
+  const u = val("gstu"), cid = val("gcard");
+  if (!u || !cid) return say("gerr2", "Сурагч болон картаа сонгоно уу.");
+  const dup = (await all("awards")).some(a => a.user === u && a.card === cid);
+  if (dup) return say("gerr2", "Энэ сурагчид энэ карт аль хэдийн өгөгдсөн байна.");
+  try {
+    await db.collection("awards").add({user: u, card: cid, when: Date.now()});
+    say("gerr2", "Карт өгөгдлөө.", "ok");
+  } catch (e) { say("gerr2", "Алдаа гарлаа: " + e.message); }
+};
+
+views.cards = async () => {
+  const u = student?.username || "";
+  const cards = await all("cards");
+  const mine = (await all("awards")).filter(a => a.user === u).map(a => cards.find(c => c.id === a.card)).filter(Boolean);
+  const sec = r => { const g = mine.filter(c => c.rarity === r); return g.length ? `<h2 class="rhead rh-${r}">${RLABEL[r]} <span class="muted">(${g.length})</span></h2><div class="grid cgrid">${g.map(cardHTML).join("")}</div>` : ""; };
+  return `<h1>Миний карт</h1><p class="muted">Даалгавараа биелүүлсний шагнал. Ховор байдлаар нь ангилсан.</p>` + (mine.length ? ["mythic", "legendary", "rare", "normal"].map(sec).join("") : '<p class="muted">Карт одоохондоо алга.</p>');
+};
+let qCount = 0;
+window.addQ = () => {
+  const d = document.createElement("div");
+  d.className = "card qblock";
+  const n = ++qCount;
+  d.innerHTML = `<b>Асуулт</b><input class="qtext" placeholder="Асуултаа бичнэ үү">` +
+    ["А","Б","В","Г"].map((L, j) => `<label style="display:flex;gap:10px;align-items:center"><input type="radio" name="ans${n}" value="${j}" ${j === 0 ? "checked" : ""} style="width:auto;margin:0"><input class="qopt" placeholder="Хариулт ${L}" style="margin:0"></label>`).join("") +
+    `<button class="ghost" onclick="this.closest('.qblock').remove()">Энэ асуултыг устгах</button>`;
+  $("qs").appendChild(d);
+};
+window.saveTest = async () => {
+  const title = val("tt"), minutes = Number(val("tm")) || 20;
+  if (!title) return say("terr", "Гарчиг бичнэ үү.");
+  const blocks = [...document.querySelectorAll(".qblock")];
+  if (!blocks.length) return say("terr", "Дор хаяж нэг асуулт нэмнэ үү.");
+  const questions = [];
+  for (const [i, b] of blocks.entries()) {
+    const q = b.querySelector(".qtext").value.trim();
+    const opts = [...b.querySelectorAll(".qopt")].map((o, j) => ({text: o.value.trim(), j}));
+    const picked = Number(b.querySelector("input[type=radio]:checked")?.value);
+    const filled = opts.filter(o => o.text);
+    if (!q) return say("terr", `Асуулт ${i + 1}: асуултаа бичнэ үү.`);
+    if (filled.length < 2) return say("terr", `Асуулт ${i + 1}: дор хаяж 2 хариулт бичнэ үү.`);
+    const answer = filled.findIndex(o => o.j === picked);
+    if (answer < 0) return say("terr", `Асуулт ${i + 1}: зөв хариултаа сонгоно уу (хоосон хариултыг сонгож болохгүй).`);
+    questions.push({q, options: filled.map(o => o.text), answer});
+  }
+  await db.collection("tests").add({title, minutes, questions});
+  $("tt").value = ""; $("qs").innerHTML = ""; addQ();
+  say("terr", "Шалгалт нийтлэгдлээ.", "ok");
+  renderTests();
+};
+window.renderTests = async () => {
+  const el = $("tlist");
+  if (!el) return;
+  const ts = await all("tests");
+  el.innerHTML = ts.map(t => `<div class="msg"><b>${esc(t.title)}</b> · ${t.questions.length} асуулт · ${t.minutes} минут <button class="ghost" onclick="delTest('${esc(t.id)}')">Устгах</button></div>`).join("") || '<p class="muted">Шалгалт одоохондоо алга.</p>';
+};
+window.delTest = async id => { await db.collection("tests").doc(id).delete(); renderTests(); };
+after.news = async () => {
+  const cs = await all("comments");
+  (await all("posts")).forEach(p => {
+    const el = $("cm_" + p.id);
+    if (!el) return;
+    const mine = cs.filter(c => c.post === p.id).sort((a, b) => a.when - b.when);
+    el.innerHTML = `<h2 style="font-size:16px;margin-top:16px">Сэтгэгдэл (${mine.length})</h2>` +
+      mine.map(c => `<div class="msg"><b>${esc(c.name)}</b> <span class="muted">${new Date(c.when).toLocaleDateString("mn-MN")}</span><br>${esc(c.text)}${teacher ? ` <button class="ghost" onclick="delComment('${esc(c.id)}')">Устгах</button>` : ""}</div>`).join("") +
+      `<div class="cform"><input id="cn_${esc(p.id)}" placeholder="Таны нэр"><textarea id="ct_${esc(p.id)}" placeholder="Сэтгэгдэл бичих"></textarea><button onclick="postComment('${esc(p.id)}')">Илгээх</button><p id="ce_${esc(p.id)}"></p></div>`;
+  });
+};
+window.postComment = async postId => {
+  const n = val("cn_" + postId), t = ($("ct_" + postId)?.value || "").trim();
+  if (!n) return say("ce_" + postId, "Нэрээ бичнэ үү.");
+  if (!t) return say("ce_" + postId, "Сэтгэгдэл бичнэ үү.");
+  await db.collection("comments").add({post: postId, name: n.slice(0, 40), text: t.slice(0, 1000), when: Date.now()});
+  route();
+};
+
+// Parents' corner: general, class-level information only (no personal data)
+views.parents = async () => `<h1>Эцэг эхийн булан</h1><p class="muted">Хүүхдийнхээ сурлагын талаарх ерөнхий мэдээлэл.</p><div class="card"><p>Энд эцэг эхэд зориулсан мэдээлэл бичнэ.</p></div>`;
+const bar = (label, pct, note) => `<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(label)}</span><span class="muted">${esc(note)}</span></div><div style="background:#091021;border-radius:999px;height:10px;overflow:hidden"><div style="height:100%;width:${Math.max(0, Math.min(100, pct))}%;background:linear-gradient(90deg,var(--blue),var(--green))"></div></div></div>`;
+after.parents = async () => {
+  const res = await all("results"), ls = await all("lessons"), tests = await all("tests");
+  const tBars = tests.map(t => { const rs = res.filter(r => r.test === t.id); if (!rs.length) return ""; const avg = Math.round(100 * rs.reduce((n, r) => n + r.score / Math.max(1, r.total), 0) / rs.length); return bar(t.title, avg, avg + "% · " + rs.length + " сурагч"); }).join("");
+  const counts = ["1-5", "6-9", "10-12", "free"].map(g => [g, ls.filter(l => (l.group || "free") === g).length]);
+  const max = Math.max(1, ...counts.map(c => c[1]));
+  const lBars = counts.map(([g, n]) => bar(GLABEL[g], Math.round(100 * n / max), n + " хичээл")).join("");
+  $("main").insertAdjacentHTML("beforeend", `<h2 style="margin-top:28px">Ангийн график</h2><div class="grid"><div class="card"><h2>Шалгалтын дундаж оноо</h2>${tBars || '<p class="muted">Шалгалтын өгөгдөл одоохондоо алга.</p>'}</div><div class="card"><h2>Хичээлийн тоо ангиллаар</h2>${lBars}</div></div>`);
+};
+after.news = async () => {};
+window.addLesson = async () => {
+  const t = val("ltitle");
+  if (!t) return say("lerr2", "Гарчиг бичнэ үү.");
+  const f = $("lfile").files[0], a = $("laudio").files[0], v = $("lvfile").files[0];
+  try {
+    let url = "", audio = "", videoFile = "";
+    if (f || a || v) {
+      const assets = await CL.use("assets");
+      if (!assets) return say("lerr2", "Файл оруулах боломжгүй байна.");
+      if (f) { say("lerr2", "Зураг оруулж байна…", "muted"); url = (await assets.upload(f)).url; }
+      if (a) { say("lerr2", "Аудио оруулж байна…", "muted"); audio = (await assets.upload(a)).url; }
+      if (v) {
+        if (v.size > 20 * 1024 * 1024) return say("lerr2", "Видео 20 MB-аас их байна. Бага хэмжээнд шахаад дахин оруулах эсвэл YouTube-д (unlisted) байршуулаад холбоосыг нь \"YouTube видеоны холбоос\" хэсэгт буулгана уу.");
+        say("lerr2", "Видео оруулж байна… Том файл удаан байж болно. Дуустал хүлээнэ үү.", "muted");
+        videoFile = (await assets.upload(v)).url;
+      }
+    }
+    await db.collection("lessons").add({title: t, text: ($("ltext").value || "").trim(), group: val("lgroup") || "free", video: val("lvideo"), url, audio, videoFile, when: Date.now()});
+    ["ltitle", "ltext", "lvideo"].forEach(id => $(id).value = "");
+    ["lfile", "laudio", "lvfile"].forEach(id => $(id).value = "");
+    say("lerr2", "Хичээл нэмэгдлээ.", "ok");
+    renderLessons();
+  } catch (e) { say("lerr2", "Алдаа гарлаа: " + e.message + ". Файл 20 MB-аас их байвал шахаж дахин оруулна уу."); }
+};
+window.addLesson = async () => {
+  const t = val("ltitle");
+  if (!t) return say("lerr2", "Гарчиг бичнэ үү.");
+  const f = $("lfile").files[0], a = $("laudio").files[0], v = $("lvfile").files[0], d = $("ldoc").files[0];
+  try {
+    let url = "", audio = "", videoFile = "", docFile = "", docName = "";
+    if (f || a || v || d) {
+      const assets = await CL.use("assets");
+      if (!assets) return say("lerr2", "Файл оруулах боломжгүй байна.");
+      if (f) { say("lerr2", "Зураг оруулж байна…", "muted"); url = (await assets.upload(f)).url; }
+      if (a) { say("lerr2", "Аудио оруулж байна…", "muted"); audio = (await assets.upload(a)).url; }
+      if (v) {
+        if (v.size > 20 * 1024 * 1024) return say("lerr2", "Видео 20 MB-аас их байна. Шахаад дахин оруулах эсвэл YouTube холбоос ашиглана уу.");
+        say("lerr2", "Видео оруулж байна…", "muted");
+        videoFile = (await assets.upload(v)).url;
+      }
+      if (d) {
+        if (d.size > 20 * 1024 * 1024) return say("lerr2", "Баримт 20 MB-аас их байна. Шахаж дахин оруулна уу.");
+        say("lerr2", "Баримт оруулж байна…", "muted");
+        docFile = (await assets.upload(d)).url;
+        docName = d.name;
+      }
+    }
+    await db.collection("lessons").add({title: t, text: ($("ltext").value || "").trim(), group: val("lgroup") || "free", video: val("lvideo"), link: val("llink"), url, audio, videoFile, docFile, docName, when: Date.now()});
+    ["ltitle", "ltext", "lvideo", "llink"].forEach(id => $(id).value = "");
+    ["lfile", "laudio", "lvfile", "ldoc"].forEach(id => $(id).value = "");
+    say("lerr2", "Хичээл нэмэгдлээ.", "ok");
+    renderLessons();
+  } catch (e) { say("lerr2", "Алдаа гарлаа: " + e.message + ". Сервис энэ төрлийн файлыг хүлээж авахгүй байж магадгүй. Тэгвэл Canva эсвэл Google Slides-ийн холбоосыг ашиглана уу."); }
+};
+views.profile = async () => {
+  if (!student) return `<h1>Миний профайл</h1><p class="muted">Сурагчаар нэвтэрсний дараа профайлаа засаж болно.</p>`;
+  const p = (await one("profiles", student.username)) || {};
+  const colors = {blue: "Цэнхэр", green: "Ногоон", purple: "Ягаан-нил", amber: "Шар"};
+  const av = p.avatar ? `url('${esc(p.avatar)}') center/cover` : "linear-gradient(135deg,#3b82f6,#166b52)";
+  return `<h1>Миний профайл</h1><p class="sub">Таны профайл сурагчдад харагдана.</p>
+    <div class="bento">
+      <div class="card" style="text-align:center">
+        <div style="width:120px;height:120px;border-radius:50%;margin:8px auto 16px;background:${av};box-shadow:0 0 30px rgba(59,130,246,.35)"></div>
+        <h2>${esc(p.nick || student.name)}</h2>
+        <p>${esc(p.subject || "Дуртай хичээлээ бичнэ үү")}</p>
+      </div>
+      <div class="card wide">
+        <label>Хоч нэр (заавал биш)</label><input id="pn2" value="${esc(p.nick || "")}" placeholder="${esc(student.name)}">
+        <label>Дуртай хичээл</label><input id="ps" value="${esc(p.subject || "")}">
+        <label>Товч танилцуулга</label><textarea id="pb">${esc(p.bio || "")}</textarea>
+        <label>Өнгөний загвар</label><select id="pc">${Object.entries(colors).map(([k, v]) => `<option value="${k}" ${p.color === k ? "selected" : ""}>${v}</option>`).join("")}</select>
+        <label>Зураг (заавал биш): квадрат, JPG эсвэл PNG, 2 MB-аас бага</label><input id="pf" type="file" accept="image/*">
+        <button onclick="saveProfile()">Хадгалах</button>
+        <p id="perr3"></p>
+      </div>
+    </div>`;
+};
+window.saveProfile = async () => {
+  if (!student) return say("perr3", "Сурагчаар нэвтэрнэ үү.");
+  const data = {nick: val("pn2").slice(0, 30), subject: val("ps").slice(0, 40), bio: ($("pb").value || "").trim().slice(0, 400), color: val("pc")};
+  const f = $("pf").files[0];
+  try {
+    if (f) {
+      if (f.size > 2 * 1024 * 1024) return say("perr3", "Зураг 2 MB-аас бага байх ёстой.");
+      const a = await CL.use("assets");
+      if (!a) return say("perr3", "Зураг оруулах боломжгүй байна.");
+      say("perr3", "Зураг оруулж байна…", "muted");
+      data.avatar = (await a.upload(f)).url;
+    } else {
+      const old = await one("profiles", student.username);
+      if (old && old.avatar) data.avatar = old.avatar;
+    }
+    await db.collection("profiles").doc(student.username).set(data);
+    say("perr3", "Хадгаллаа.", "ok");
+    route();
+  } catch (e) { say("perr3", "Алдаа гарлаа: " + e.message); }
+};
+window.loadTicker = async () => {
+  const t = await one("content", "ticker");
+  $("tkt").value = t?.text || "Идиом · Сонсох · Ярих · Бичих · Уншиж ойлгох · Шалгалт · Хичээл";
+};
+window.saveTicker = async () => {
+  await db.collection("content").doc("ticker").set({text: ($("tkt").value || "").trim()});
+  say("tkerr", "Хадгаллаа. Нүүр хуудасаа дахин нээж шалгана уу.", "ok");
+};
+window.loadBannerText = async () => {
+  const b = (await one("content", "banner")) || {};
+  $("bpill").value = b.pill || "";
+  $("btitle").value = b.title || "";
+  $("blead").value = b.lead || "";
+};
+window.saveBannerText = async () => {
+  await db.collection("content").doc("banner").set({pill: val("bpill"), title: val("btitle"), lead: ($("blead").value || "").trim()});
+  say("bterr", "Баннерын текст хадгалагдлаа. Нүүр хуудасаа дахин нээж шалгана уу.", "ok");
+};
+window.loadBannerText = loadBannerText;
+window.renderBanners = async () => {
+  const el = $("blist");
+  if (!el) return;
+  const bs = await all("banners");
+  el.innerHTML = bs.map(b => `<div><img src="${esc(b.url)}" alt="" style="width:100%;border-radius:10px;display:block"><button class="ghost" onclick="delBanner('${esc(b.id)}')">Устгах</button></div>`).join("") || '<p class="muted">Баннер одоохондоа алга.</p>';
+};
+window.addBanner = async () => {
+  const f = $("bfile").files[0];
+  if (!f) return say("berr", "Зураг сонгоно уу.");
+  const assets = await CL.use("assets");
+  if (!assets) return say("berr", "Зураг оруулах боломжгүй байна.");
+  say("berr", "Оруулж байна…", "muted");
+  const up = await assets.upload(f);
+  await db.collection("banners").add({url: up.url, when: Date.now()});
+  $("bfile").value = "";
+  say("berr", "Баннер нэмэгдлээ.", "ok");
+  renderBanners();
+};
+window.delBanner = async id => {
+  await db.collection("banners").doc(id).delete();
+  renderBanners();
+};
+window.renderPhotos = async () => {
+  const el = $("plist");
+  if (!el) return;
+  const ph = await all("photos");
+  el.innerHTML = ph.map(p => `<div><img src="${esc(p.url)}" alt="${esc(p.caption)}" style="width:100%;border-radius:10px;display:block"><p class="muted">${esc(p.caption)}</p><button class="ghost" onclick="delPhoto('${esc(p.id)}')">Устгах</button></div>`).join("") || '<p class="muted">Зураг одоохондоа алга.</p>';
+};
+window.addPhoto = async () => {
+  const f = $("pfile").files[0];
+  if (!f) return say("perr", "Зураг сонгоно уу.");
+  const assets = await CL.use("assets");
+  if (!assets) return say("perr", "Зураг оруулах боломжгүй байна.");
+  say("perr", "Оруулж байна…", "muted");
+  const up = await assets.upload(f);
+  await db.collection("photos").add({url: up.url, caption: val("pcap"), when: Date.now()});
+  $("pfile").value = "";
+  $("pcap").value = "";
+  say("perr", "Зураг нэмэгдлээ.", "ok");
+  renderPhotos();
+};
+window.delPhoto = async id => {
+  await db.collection("photos").doc(id).delete();
+  renderPhotos();
+};
+window.saveTeacherName = async () => {
+  const n = val("tname");
+  if (!n) return say("tnerr", "Нэрээ бичнэ үү.");
+  await db.collection("content").doc("teacher").set({name: n});
+  say("tnerr", "Нэр хадгалагдлаа. Дараагийн мессежээс шинэ нэрээр харагдана.", "ok");
+};
+window.addStudent = async () => {
+  const u = val("nu").toLowerCase(), p = val("np");
+  if (!/^[a-z0-9_.-]{3,30}$/.test(u)) return say("nerr", "Нэвтрэх нэр: 3–30 үсэг, тоо, цэг, зураас эсвэл доогуур зураас.");
+  if (p.length < 6) return say("nerr", "Нууц үг хамгийн багадаа 6 тэмдэгт байна.");
+  await db.collection("accounts").doc(u).set({name: val("nn"), grade: val("ng"), hash: await sha(p)});
+  say("nerr", "Бүртгэл үүслээ. Нэвтрэх нэр, нууц үгээ сурагчдад өгнө үү.", "ok");
+};
+
+window.addFolder = async () => {
+  const n = val("fn");
+  if (!n) return say("ferr", "Хэсгийн нэр бичнэ үү.");
+  await db.collection("folders").add({name: n});
+  $("fn").value = "";
+  say("ferr", "Хэсэг үүслээ.", "ok");
+  after.manage();
+};
+
+window.uploadFile = async () => {
+  const f = $("fileIn").files[0], folder = $("fsel").value;
+  if (!f || !folder) return say("uerr", "Хэсэг болон файлаа сонгоно уу.");
+  const assets = await CL.use("assets");
+  if (!assets) return say("uerr", "Файл оруулах боломжгүй байна.");
+  say("uerr", "Оруулж байна…", "muted");
+  const up = await assets.upload(f);
+  await db.collection("files").add({name: f.name, folder, url: up.url});
+  say("uerr", "Файл амжилттай оруулагдлаа.", "ok");
+};
+
+window.addAssignment = async () => {
+  const t = val("at");
+  if (!t) return say("aerr", "Гарчиг нэмнэ үү.");
+  await db.collection("assignments").add({title: t, due: val("ad"), description: val("adesc")});
+  say("aerr", "Даалгавар нийтлэгдлээ.", "ok");
+};
+
+window.loadTestFile = async () => {
+  const f = $("tqfile").files[0];
+  if (f) $("tq").value = await f.text();
+};
+const ans = x => /^[a-h]$/i.test(x) ? x.toLowerCase().charCodeAt(0) - 97 : Number(x);
+window.addTest = async () => {
+  const title = val("tt"), minutes = Number(val("tm")) || 20;
+  const lines = val("tq").split("\n").map(l => l.trim()).filter(Boolean);
+  const questions = lines.map(l => {
+    const parts = l.split(/\||\t/).map(x => x.trim());
+    return {q: parts[0], options: parts.slice(1, -1), answer: ans(parts[parts.length - 1])};
+  }).filter(q => q.q && q.options.length >= 2);
+  if (!title || !questions.length) return say("terr", "Гарчиг болон дор хаяж нэг асуулт нэмнэ үү.");
+  await db.collection("tests").add({title, minutes, questions});
+  say("terr", "Шалгалт нийтлэгдлээ.", "ok");
+};
+
+/* ---------- ЭХЛЭХ ---------- */
+const revealAll = () => {
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll("main .card, main .banner, main .sec-title").forEach(el => { if (!el.classList.contains("reveal")) { el.classList.add("reveal"); io.observe(el); } });
+};
+new MutationObserver(revealAll).observe($("main"), {childList: true});
+window.addEventListener("hashchange", route);
+try { route(); } catch (e) { $("main").innerHTML = '<p class="err">Алдаа: ' + esc(e.message) + '</p>'; }
+(async () => {
+  try { db = await CL.use("db"); } catch (e) {}
+  try { const u = await CL.use("user"); if (u) teacher = await u.canEdit(); } catch (e) {}
+  route();
+})();
+</script>
+</body>
+</html>
